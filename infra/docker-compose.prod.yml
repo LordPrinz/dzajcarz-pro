@@ -101,7 +101,7 @@ services:
 
   postgres:
     # Images pinned by the digest of their multi-arch index; Dependabot refreshes them.
-    image: postgres:18-alpine@sha256:123b17998ccaf47e53b502e8c6a1e79afd8f579c6f3eec83c563da026f957395
+    image: postgres:19-alpine@sha256:cac45fb483caee3668946088a1c0532db89d5285c28dbfeac889b4068296e06f
     restart: unless-stopped
     networks: [data]
     environment:
@@ -120,7 +120,7 @@ services:
   # One-shot step on every start: gives the web panel's database role (ADR 9) its login and the password
   # from WEB_POSTGRES_PASSWORD. The bot's migrations grant what the role may touch.
   web-db-role:
-    image: postgres:18-alpine@sha256:123b17998ccaf47e53b502e8c6a1e79afd8f579c6f3eec83c563da026f957395
+    image: postgres:19-alpine@sha256:cac45fb483caee3668946088a1c0532db89d5285c28dbfeac889b4068296e06f
     networks: [data]
     depends_on:
       postgres:
