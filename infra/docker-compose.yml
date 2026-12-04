@@ -2,7 +2,7 @@ name: dzajcarz
 
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     environment:
       POSTGRES_USER: dzajcarz
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
@@ -20,7 +20,7 @@ services:
   # One-shot step on every start: gives the web panel's database role (ADR 9) its login and the password
   # from WEB_POSTGRES_PASSWORD. The bot's migrations grant what the role may touch.
   web-db-role:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     depends_on:
       postgres:
         condition: service_healthy
