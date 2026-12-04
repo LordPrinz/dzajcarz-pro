@@ -140,7 +140,7 @@ services:
 
   # Caches, cooldowns and other state that may be lost (ADR 0003).
   redis:
-    image: redis:8-alpine@sha256:71885d8cc6e42f2bc0aa2eb853bfc4be200b5108a46ac50e117ae1df0531fb80
+    image: redis:8-alpine@sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483
     restart: unless-stopped
     networks: [data]
     # The password goes into a config file on a tmpfs, not onto the command line, where `ps` would show
