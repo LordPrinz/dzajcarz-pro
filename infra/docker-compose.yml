@@ -83,7 +83,7 @@ services:
   # the start on a mismatch, so Lavalink never fetches the jar itself. Lavalink mounts the volume
   # read-only.
   lavalink-plugins-init:
-    image: ghcr.io/lavalink-devs/lavalink:4.2.2-alpine
+    image: ghcr.io/lavalink-devs/lavalink:4.3.0-alpine
     profiles: ["music"]
     user: "0"
     entrypoint: ["sh", "/fetch-plugin.sh"]
@@ -112,7 +112,7 @@ services:
       OVERRIDE_PLAYER_VARIANT: IAS
 
   lavalink:
-    image: ghcr.io/lavalink-devs/lavalink:4.2.2-alpine
+    image: ghcr.io/lavalink-devs/lavalink:4.3.0-alpine
     profiles: ["music"]
     depends_on:
       lavalink-plugins-init:
