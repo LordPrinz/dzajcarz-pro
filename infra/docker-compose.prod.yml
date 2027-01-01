@@ -186,7 +186,7 @@ services:
   # the start on a mismatch, so Lavalink never fetches the jar itself. Lavalink mounts the volume
   # read-only. Needs the music network to reach maven.lavalink.dev.
   lavalink-plugins-init:
-    image: ghcr.io/lavalink-devs/lavalink:4.2.2-alpine@sha256:96be2be7ee50d35a9bd42c8c7b99e2a4b741f09123066c1ebb9e014dd7db204d
+    image: ghcr.io/lavalink-devs/lavalink:4.3.0-alpine@sha256:4a2ab785c858bd2acdb15a94c77142edc5cf8be620d68ee14cd4440b34dce6bb
     user: "0"
     entrypoint: ["sh", "/fetch-plugin.sh"]
     networks: [music]
@@ -221,7 +221,7 @@ services:
 
   # Loads the YouTube plugin that lavalink-plugins-init verified (ADR 0004).
   lavalink:
-    image: ghcr.io/lavalink-devs/lavalink:4.2.2-alpine@sha256:96be2be7ee50d35a9bd42c8c7b99e2a4b741f09123066c1ebb9e014dd7db204d
+    image: ghcr.io/lavalink-devs/lavalink:4.3.0-alpine@sha256:4a2ab785c858bd2acdb15a94c77142edc5cf8be620d68ee14cd4440b34dce6bb
     restart: unless-stopped
     networks: [music]
     # Runs as the image's lavalink user (uid 322). Only the plugins volume and /tmp are writable
